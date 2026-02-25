@@ -8,8 +8,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        primary: "#FF7A18",
+        brandBlue: "#2B6CB0",
+        surface: "#F7F7F7",
+        textColor: " #1F2937",
       },
     },
   },

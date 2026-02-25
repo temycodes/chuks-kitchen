@@ -1,101 +1,71 @@
 import Image from "next/image";
+import Link from "next/link";
+import rectangle1 from "@/public/Rectangle-1.png";
+import mobile from "@/public/MobileRectangle.png";
+import Feature from "./_components/Features";
 
-export default function Home() {
+function page() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <section className='flex flex-col min-h-screen lg:flex-row'>
+      {/* IMAGE */}
+      <div className='relative w-full lg:w-1/2 h-[240px] lg:h-auto'>
+        <div className='relative w-full h-[350px] rounded-sm lg:hidden'>
+          <Image src={mobile} alt='Food' fill className='object-cover' priority />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+
+        <div className='relative hidden w-full h-full lg:block'>
+          <Image src={rectangle1} alt='Food' fill className='object-cover' priority />
+        </div>
+      </div>
+
+      {/* RIGHT PANEL */}
+      <div className='relative flex flex-col justify-center w-full px-6 py-10 lg:w-1/2 bg-surface lg:px-16'>
+        <Link
+          href='/login'
+          className='absolute px-4 py-2 text-sm border rounded-md top-4 right-6 border-brandBlue text-brandBlue'
         >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          Sign In
+        </Link>
+
+        <div className='max-w-md mx-auto space-y-6'>
+          <h1 className='text-2xl font-bold lg:text-3xl text-textColor'>Your Authentic Taste of Nigeria</h1>
+          <p className='text-xs font-light lg:text-sm text-textColor'>
+            Experince homemade flavours delivered fresh to your desk or home. We bring rich culinary heritage of Nigeria
+            right to your doorstep.
+          </p>
+
+          <div className='flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8'>
+            <Feature
+              title='Freshly Prepared'
+              description='Made daily with authentic ingredients and love.'
+              icon='/icons/fork-knife-fill.png'
+            />
+            <Feature
+              title='Support Local'
+              description='Empowering local chefs and food culture.'
+              icon='/icons/fork-knife-fill.png'
+            />
+            <Feature
+              title='Fast Delivery'
+              description='Quick and reliable service to your doorstep.'
+              icon='/icons/truck-fill.png'
+            />
+          </div>
+
+          <Link href='/login' className='block w-full py-3 font-medium text-center text-white rounded-md bg-primary'>
+            Start Your Order
+          </Link>
+
+          <button className='w-full py-3 border rounded-md border-brandBlue text-brandBlue'>Learn More About Us</button>
+        </div>
+
+        <span className='max-w-md py-6 mx-auto text-sm text-black'>
+          {" "}
+          &copy; {new Date().getFullYear()} Chucks Kitchen
+        </span>
+      </div>
+    </section>
   );
 }
+
+export default page;
